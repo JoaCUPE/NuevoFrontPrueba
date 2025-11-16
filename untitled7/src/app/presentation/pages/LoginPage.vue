@@ -1,0 +1,76 @@
+<script setup lang="js">
+import { ref } from 'vue'
+import Card from '@/shared/presentation/components/Card.vue'
+import LoginForm from '@/app/presentation/components/LoginForm.vue'
+import { useRouter } from 'vue-router'
+
+const loading = ref(false)
+const router = useRouter()
+
+
+async function onLogin(payload) {
+  console.log('Login completado en LoginPage:', payload)
+}
+</script>
+
+<template>
+  <section class="screen">
+
+    <div class="brand">
+      <div class="logo-box">
+        <img src="@/assets/logo-bustrack.png" alt="BusTrack" />
+      </div>
+    </div>
+
+    <Card class="panel">
+      <LoginForm :loading="loading" @submit="onLogin" />
+    </Card>
+  </section>
+</template>
+
+<style scoped>
+.screen{
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 24px;
+  background: #d6ec9c;
+}
+
+
+.brand{
+
+  --nudge: 40px;
+  transform: translateX(calc(-1 * var(--nudge)));
+}
+
+.logo-box{
+  width: clamp(240px, 32vw, 360px);
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,.15);
+}
+.logo-box img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.panel{
+  width: min(92vw, 480px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  z-index: 1;
+}
+
+
+@media (max-width: 960px){
+  .screen{ flex-direction: column; gap: 24px; }
+  .brand{ transform: none; }
+  .logo-box{ width: min(70vw, 340px); }
+}
+</style>
